@@ -51,7 +51,7 @@ create table if not exists entries (
   direction     text not null check (direction in ('to_airport', 'to_campus')),
   name          text not null check (char_length(name) between 1 and 60),
   email         text not null check (email ~ '^[a-z0-9._%+-]+@([a-z0-9-]+\.)*caltech\.edu$'),
-  phone         text not null check (phone ~ '^\+[0-9]{10,15}$'),
+  phone         text check (phone ~ '^\+[0-9]{10,15}$'),
   class_year    int  not null check (class_year between 2020 and 2100),
   house         text not null check (house in
                   ('Avery','Blacker','Dabney','Fleming','Lloyd','Page','Ricketts','Venerable','Other')),
@@ -67,6 +67,9 @@ create table if not exists entries (
   check (luggage <@ array['backpack', 'carryon', 'checked', 'other'])
 );
 create index if not exists entries_session on entries (session_id);
+
+-- Phone is optional. This line upgrades databases created before that change.
+alter table entries alter column phone drop not null;
 
 -- Winter break is happening now, so seed one active session. You can add
 -- dates or make new sessions from the Admin tab.
@@ -162,7 +165,7 @@ language plpgsql stable set search_path = public as $$
 declare
   v_name  text := btrim(coalesce(p->>'name', ''));
   v_email text := lower(btrim(coalesce(p->>'email', '')));
-  v_phone text := _norm_phone(p->>'phone');
+  v_phone text := _norm_phone(nullif(btrim(coalesce(p->>'phone', '')), ''));
   v_class int  := (p->>'class_year')::int;
   v_house text := p->>'house';
   v_air   text := p->>'airport';
@@ -176,7 +179,9 @@ declare
 begin
   if char_length(v_name) not between 1 and 60 then return jsonb_build_object('error', 'invalid_name'); end if;
   if v_email !~ '^[a-z0-9._%+-]+@([a-z0-9-]+\.)*caltech\.edu$' then return jsonb_build_object('error', 'invalid_email'); end if;
-  if v_phone is null then return jsonb_build_object('error', 'invalid_phone'); end if;
+  if v_phone is null and btrim(coalesce(p->>'phone', '')) <> '' then
+    return jsonb_build_object('error', 'invalid_phone');
+  end if;
   if v_class not between 2020 and 2100 then return jsonb_build_object('error', 'invalid_class'); end if;
   if v_house is null or v_house not in ('Avery','Blacker','Dabney','Fleming','Lloyd','Page','Ricketts','Venerable','Other') then
     return jsonb_build_object('error', 'invalid_house');
