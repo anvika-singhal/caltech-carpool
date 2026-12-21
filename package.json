@@ -1,0 +1,6 @@
+{
+  "name": "caltech-carpool",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

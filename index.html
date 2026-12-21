@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Caltech Airport Carpools</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Caltech Airport Carpools</h1>
+    <div id="session-name" class="session-name"></div>
+  </header>
+
+  <main>
+    <div id="notice" class="notice" hidden></div>
+
+    <section id="gate" hidden>
+      <form id="gate-form" class="card narrow">
+        <h2>Enter access code</h2>
+        <p class="muted">Ask a friend or your house for the code. You need both the link and the code.</p>
+        <label>Access code
+          <input id="gate-code" type="password" autocomplete="off" required>
+        </label>
+        <button type="submit" class="primary">Continue</button>
+        <p id="gate-error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="app" hidden>
+      <nav id="tabs" class="tabs" role="tablist"></nav>
+      <div id="panel-submit" class="panel"></div>
+      <div id="panel-groups" class="panel" hidden></div>
+      <div id="panel-sheet" class="panel" hidden></div>
+      <div id="panel-mine" class="panel" hidden></div>
+      <div id="panel-admin" class="panel" hidden></div>
+    </section>
+  </main>
+
+  <footer class="foot muted">
+    Phone numbers and emails are only visible to people with the access code.
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
