@@ -28,7 +28,7 @@
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; background: var(--paper); color: var(--ink);
+  margin: 0; padding-bottom: 96px; background: var(--paper); color: var(--ink);
   font: 400 15px/1.5 var(--sans); font-variant-numeric: tabular-nums;
 }
 a { color: var(--brick); text-underline-offset: 2px; }
@@ -44,7 +44,10 @@ h1, h2, h3, p { margin: 0; }
 .masthead { background: var(--surface); border-top: 4px solid var(--brick); border-bottom: 1px solid var(--rule); }
 .masthead .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 24px; padding-top: 18px; padding-bottom: 16px; }
 .masthead h1 { font: 600 23px/1.2 var(--serif); letter-spacing: -0.005em; }
-.session-name { margin-left: auto; color: var(--quiet); font-size: 14px; }
+.mast-right { margin-left: auto; display: flex; align-items: baseline; gap: 20px; }
+.session-name { color: var(--quiet); font-size: 14px; }
+.admin-link { font-size: 14px; color: var(--quiet); text-decoration: none; }
+.admin-link:hover { color: var(--ink); text-decoration: underline; }
 
 main { padding-top: 8px; padding-bottom: 24px; }
 
@@ -169,10 +172,6 @@ summary { cursor: pointer; font-weight: 500; margin-bottom: 12px; }
 .new-session { padding-top: 22px; margin-top: 10px; border-top: 1px solid var(--rule); }
 .new-session h3 { font: 500 19px/1.3 var(--serif); margin-bottom: 14px; }
 
-/* ---- footer */
-.foot { margin-top: 72px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 13px; }
-.foot a { color: var(--quiet); text-decoration: none; }
-.foot a:hover { color: var(--ink); text-decoration: underline; }
 
 @media (max-width: 940px) {
   .members-head { display: none; }
@@ -192,6 +191,6 @@ summary { cursor: pointer; font-weight: 500; margin-bottom: 12px; }
   .wrap { padding: 0 16px; }
   .section { grid-template-columns: 1fr; gap: 14px; }
   .tabs { gap: 20px; overflow-x: auto; }
-  .session-name { margin-left: 0; }
+  .mast-right { margin-left: 0; width: 100%; justify-content: space-between; }
   .group-actions { margin-left: 0; width: 100%; }
 }

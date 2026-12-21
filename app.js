@@ -186,6 +186,7 @@ async function enter(code) {
   try { localStorage.setItem(LS.code, code); } catch { /* ignore */ }
   $('#gate').hidden = true;
   $('#app').hidden = false;
+  $('#admin-link').hidden = false;
   $('#session-name').textContent = state.session ? state.session.name : 'No active session';
   if (state.session) await refreshEntries();
   renderTabs();

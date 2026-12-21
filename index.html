@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Caltech Airport Carpools</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#98372c">
   <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -13,7 +16,10 @@
   <header class="masthead">
     <div class="wrap">
       <h1>Caltech Airport Carpools</h1>
-      <div id="session-name" class="session-name"></div>
+      <div class="mast-right">
+        <span id="session-name" class="session-name"></span>
+        <a href="#admin" id="admin-link" class="admin-link" hidden>Admin</a>
+      </div>
     </div>
   </header>
 
@@ -36,7 +42,6 @@
       <div id="panel-sheet" class="panel" hidden></div>
       <div id="panel-mine" class="panel" hidden></div>
       <div id="panel-admin" class="panel" hidden></div>
-      <footer class="foot"><a href="#admin" id="admin-link">Admin</a></footer>
     </section>
   </main>
 
